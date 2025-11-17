@@ -1,0 +1,29 @@
+# Rust
+target/
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cognito data
+cognito-data/
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# Testing
+.test/
+tmp/

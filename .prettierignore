@@ -1,0 +1,13 @@
+# Ignore build artifacts
+.svelte-kit
+build
+dist
+target
+
+# Ignore package files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Ignore git
+.git

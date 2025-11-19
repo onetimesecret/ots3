@@ -150,21 +150,3 @@ async fn main() -> Result<()> {
 
     Ok(())
 }
-
-/// Print a success message
-#[allow(dead_code)]
-fn success(msg: &str) {
-    println!("{} {}", "✓".green().bold(), msg);
-}
-
-/// Print an error message
-#[allow(dead_code)]
-fn error(msg: &str) {
-    eprintln!("{} {}", "✗".red().bold(), msg);
-}
-
-/// Print an info message
-#[allow(dead_code)]
-fn info(msg: &str) {
-    println!("{} {}", "ℹ".blue().bold(), msg);
-}

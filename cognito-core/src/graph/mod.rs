@@ -1,6 +1,6 @@
 //! Graph database module for relationship mapping
 //!
-//! This module provides a graph database implementation using DuckDB
+//! This module provides a graph database implementation using SQLite
 //! for efficient relationship storage and traversal.
 
 use crate::{Error, Result};

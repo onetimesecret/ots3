@@ -15,7 +15,6 @@ tracing.workspace = true
 
 # Database
 rusqlite.workspace = true
-duckdb.workspace = true
 
 # Cryptography
 chacha20poly1305.workspace = true

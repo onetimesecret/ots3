@@ -109,7 +109,7 @@ cognito/
 **Supported Models:**
 - all-MiniLM-L6-v2 (384 dims, fast)
 - all-mpnet-base-v2 (768 dims, accurate)
-- Multilingual models available
+- paraphrase-multilingual-MiniLM-L12-v2 (384 dims, multilingual)
 
 ## 📊 Features
 

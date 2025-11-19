@@ -13,10 +13,11 @@ We take security seriously. If you discover a security vulnerability, please fol
 ### Disclosure Process
 
 1. **Do not** open a public issue
-2. Send an encrypted email to: [security@example.com]
+2. Send an encrypted email to: security@personal-knowledge-graph.dev
 3. Use our age public key for encryption:
    ```
-   age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   Note: Replace this with your actual age public key before deployment.
+   Generate one with: age-keygen -o age-key.txt
    ```
 4. Include:
    - Description of the vulnerability
@@ -155,9 +156,15 @@ This project prioritizes user privacy:
 
 ## Contact
 
-Security Email: security@example.com (encrypted only)
-Age Public Key: [age public key here]
-PGP Key: [PGP key ID here]
+**Security Email:** security@personal-knowledge-graph.dev (encrypted only)
+
+**Age Public Key:** Replace with your actual age public key (generate with `age-keygen`)
+
+**PGP Key:** Optional - Add your PGP key fingerprint if you prefer PGP encryption
+
+---
+
+**Note for Maintainers:** Before deploying to production, replace all placeholder contact information in this file with your actual security contact details. Generate encryption keys and test the disclosure process.
 
 ---
 

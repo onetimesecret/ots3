@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import CommandPalette from '$components/CommandPalette.svelte';
+	import Toast from '$components/Toast.svelte';
 	import '../app.css';
 
 	let showCommandPalette = false;
@@ -28,6 +29,7 @@
 	{#if showCommandPalette}
 		<CommandPalette bind:show={showCommandPalette} />
 	{/if}
+	<Toast />
 </div>
 
 <style>

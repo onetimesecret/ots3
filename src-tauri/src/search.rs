@@ -33,9 +33,12 @@ impl SearchIndex {
     }
 
     pub fn add_document(&mut self, id: &str, title: &str, body: &str) -> Result<()> {
-        let id_field = self.schema.get_field("id").unwrap();
-        let title_field = self.schema.get_field("title").unwrap();
-        let body_field = self.schema.get_field("body").unwrap();
+        let id_field = self.schema.get_field("id")
+            .ok_or_else(|| anyhow::anyhow!("Schema field 'id' not found"))?;
+        let title_field = self.schema.get_field("title")
+            .ok_or_else(|| anyhow::anyhow!("Schema field 'title' not found"))?;
+        let body_field = self.schema.get_field("body")
+            .ok_or_else(|| anyhow::anyhow!("Schema field 'body' not found"))?;
 
         let mut doc = TantivyDocument::default();
         doc.add_text(id_field, id);
@@ -52,9 +55,12 @@ impl SearchIndex {
         let reader = self.index.reader()?;
         let searcher = reader.searcher();
 
-        let title_field = self.schema.get_field("title").unwrap();
-        let body_field = self.schema.get_field("body").unwrap();
-        let id_field = self.schema.get_field("id").unwrap();
+        let title_field = self.schema.get_field("title")
+            .ok_or_else(|| anyhow::anyhow!("Schema field 'title' not found"))?;
+        let body_field = self.schema.get_field("body")
+            .ok_or_else(|| anyhow::anyhow!("Schema field 'body' not found"))?;
+        let id_field = self.schema.get_field("id")
+            .ok_or_else(|| anyhow::anyhow!("Schema field 'id' not found"))?;
 
         let query_parser = QueryParser::for_index(&self.index, vec![title_field, body_field]);
         let query = query_parser.parse_query(query_str)?;

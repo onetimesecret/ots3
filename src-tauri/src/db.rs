@@ -121,12 +121,21 @@ pub fn get_all_nodes(conn: &Connection) -> Result<Vec<Node>> {
     let mut stmt = conn.prepare("SELECT id, title, body, hash, created_at FROM nodes")?;
     let nodes = stmt
         .query_map([], |row| {
+            let created_at_str: String = row.get(4)?;
+            let created_at = created_at_str
+                .parse()
+                .map_err(|e| rusqlite::Error::FromSqlConversionFailure(
+                    4,
+                    rusqlite::types::Type::Text,
+                    Box::new(e),
+                ))?;
+
             Ok(Node {
                 id: row.get(0)?,
                 title: row.get(1)?,
                 body: row.get(2)?,
                 hash: row.get(3)?,
-                created_at: row.get::<_, String>(4)?.parse().unwrap(),
+                created_at,
             })
         })?
         .collect::<Result<Vec<_>, _>>()?;

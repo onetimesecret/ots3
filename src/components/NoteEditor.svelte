@@ -2,6 +2,7 @@
 	import { createEventDispatcher } from 'svelte';
 	import { graphStore } from '$stores/graph';
 	import { selectedNodeStore } from '$stores/selectedNode';
+	import { toastStore } from '$stores/toast';
 
 	const dispatch = createEventDispatcher();
 
@@ -11,19 +12,20 @@
 
 	async function handleSave() {
 		if (!title.trim() || !body.trim()) {
-			alert('Please enter both title and content');
+			toastStore.show('Please enter both title and content', 'warning');
 			return;
 		}
 
 		isSaving = true;
 		try {
 			await graphStore.addNode(title, body);
+			toastStore.show('Note saved successfully', 'success');
 			title = '';
 			body = '';
 			dispatch('close');
 		} catch (error) {
 			console.error('Failed to save note:', error);
-			alert('Failed to save note');
+			toastStore.show('Failed to save note', 'error');
 		} finally {
 			isSaving = false;
 		}

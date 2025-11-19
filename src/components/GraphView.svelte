@@ -29,6 +29,8 @@
 	let nodes: GraphNode[] = [];
 	let links: GraphLink[] = [];
 	let simulation: d3.Simulation<GraphNode, GraphLink>;
+	let selectedNodeIndex = 0;
+	let focusRingVisible = false;
 
 	$: {
 		updateGraph($graphStore);
@@ -110,7 +112,7 @@
 		});
 
 		// Draw nodes
-		nodes.forEach((node) => {
+		nodes.forEach((node, index) => {
 			if (!node.x || !node.y) return;
 
 			const color = getNodeColor(node.type || 'default');
@@ -118,6 +120,16 @@
 			ctx.beginPath();
 			ctx.arc(node.x, node.y, node.radius, 0, 2 * Math.PI);
 			ctx.fill();
+
+			// Draw focus ring if this node is selected via keyboard
+			if (focusRingVisible && index === selectedNodeIndex) {
+				ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent-color');
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.arc(node.x, node.y, node.radius + 4, 0, 2 * Math.PI);
+				ctx.stroke();
+				ctx.lineWidth = 1;
+			}
 
 			// Draw label
 			ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-primary');
@@ -176,8 +188,86 @@
 		});
 
 		if (clickedNode) {
+			selectedNodeIndex = nodes.indexOf(clickedNode);
 			dispatch('nodeSelect', clickedNode.id);
 		}
+	}
+
+	function handleKeyDown(e: KeyboardEvent) {
+		const PAN_SPEED = 20;
+		const ZOOM_SPEED = 0.1;
+
+		switch (e.key) {
+			// Arrow keys for panning
+			case 'ArrowUp':
+				e.preventDefault();
+				transform.y += PAN_SPEED;
+				render();
+				break;
+			case 'ArrowDown':
+				e.preventDefault();
+				transform.y -= PAN_SPEED;
+				render();
+				break;
+			case 'ArrowLeft':
+				e.preventDefault();
+				transform.x += PAN_SPEED;
+				render();
+				break;
+			case 'ArrowRight':
+				e.preventDefault();
+				transform.x -= PAN_SPEED;
+				render();
+				break;
+
+			// +/= for zoom in
+			case '+':
+			case '=':
+				e.preventDefault();
+				transform.k = Math.min(5, transform.k + ZOOM_SPEED);
+				render();
+				break;
+
+			// - for zoom out
+			case '-':
+				e.preventDefault();
+				transform.k = Math.max(0.1, transform.k - ZOOM_SPEED);
+				render();
+				break;
+
+			// Tab for node navigation
+			case 'Tab':
+				if (nodes.length > 0) {
+					e.preventDefault();
+					if (e.shiftKey) {
+						selectedNodeIndex = (selectedNodeIndex - 1 + nodes.length) % nodes.length;
+					} else {
+						selectedNodeIndex = (selectedNodeIndex + 1) % nodes.length;
+					}
+					focusRingVisible = true;
+					render();
+				}
+				break;
+
+			// Enter to select node
+			case 'Enter':
+			case ' ':
+				e.preventDefault();
+				if (nodes[selectedNodeIndex]) {
+					dispatch('nodeSelect', nodes[selectedNodeIndex].id);
+				}
+				break;
+		}
+	}
+
+	function handleFocus() {
+		focusRingVisible = true;
+		render();
+	}
+
+	function handleBlur() {
+		focusRingVisible = false;
+		render();
 	}
 </script>
 
@@ -190,8 +280,12 @@
 	on:mouseleave={handleMouseUp}
 	on:wheel={handleWheel}
 	on:click={handleClick}
-	role="img"
-	aria-label="Knowledge graph visualization"
+	on:keydown={handleKeyDown}
+	on:focus={handleFocus}
+	on:blur={handleBlur}
+	tabindex="0"
+	role="application"
+	aria-label="Knowledge graph visualization. Use arrow keys to pan, +/- to zoom, Tab to cycle through nodes, and Enter to select."
 />
 
 <style>

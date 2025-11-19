@@ -19,6 +19,19 @@
 	function handleNewNote() {
 		dispatch('newNote');
 	}
+
+	function handleResultClick(resultId: string) {
+		// Dispatch event to open/select the result
+		// This could be enhanced to actually open the note
+		console.log('Selected result:', resultId);
+	}
+
+	function handleResultKeyDown(e: KeyboardEvent, resultId: string) {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			handleResultClick(resultId);
+		}
+	}
 </script>
 
 <aside class="sidebar" style="width: {width}px">
@@ -43,10 +56,16 @@
 	{#if searchResults.length > 0}
 		<div class="search-results">
 			<h2>Results</h2>
-			<ul>
+			<ul role="listbox" aria-label="Search results">
 				{#each searchResults as result}
-					<li>
-						<button class="result-item">
+					<li role="option">
+						<button
+							class="result-item"
+							tabindex="0"
+							on:click={() => handleResultClick(result.id)}
+							on:keydown={(e) => handleResultKeyDown(e, result.id)}
+							aria-label="Open note: {result.title}"
+						>
 							<strong>{result.title}</strong>
 							<p>{result.body.substring(0, 100)}...</p>
 						</button>
@@ -119,8 +138,11 @@
 		border: 1px solid var(--border-color);
 	}
 
-	.result-item:hover {
+	.result-item:hover,
+	.result-item:focus {
 		background-color: var(--bg-tertiary);
+		outline: 2px solid var(--accent-color);
+		outline-offset: -2px;
 	}
 
 	.result-item strong {

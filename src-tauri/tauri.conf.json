@@ -26,10 +26,14 @@
         "scope": ["$APPDATA/*", "$APPDATA/**"]
       },
       "dialog": {
-        "all": true
+        "all": false,
+        "open": true,
+        "save": true
       },
       "path": {
-        "all": true
+        "all": false,
+        "appDataDir": true,
+        "appDir": true
       }
     },
     "bundle": {

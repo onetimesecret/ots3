@@ -1,0 +1,65 @@
+[workspace]
+resolver = "2"
+members = [
+    "cognito-core",
+    "cognito-llm",
+    "cognito-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Cognito Contributors"]
+license = "MIT"
+repository = "https://github.com/onetimesecret/ots3"
+
+[workspace.dependencies]
+# Core dependencies
+tokio = { version = "1.35", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Database & Storage
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# Cryptography
+chacha20poly1305 = "0.10"
+argon2 = "0.5"
+rand = "0.8"
+zeroize = "1.7"
+
+# Vector operations
+ndarray = "0.15"
+
+# LLM integration (using specific versions)
+candle-core = "0.6"
+candle-nn = "0.6"
+candle-transformers = "0.6"
+hf-hub = "0.3"
+tokenizers = "0.19"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+dialoguer = "0.11"
+indicatif = "0.17"
+colored = "2.1"
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.6", features = ["v4", "serde"] }
+walkdir = "2.4"
+ignore = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
